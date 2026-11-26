@@ -2,14 +2,11 @@ import { useEffect, useRef } from 'react';
 import { COUNTRIES, LEVELS } from '../data/countries';
 import Icon from './Icon';
 
-/** Troque este id sempre que houver um aviso novo: quem já viu o antigo vê o novo uma vez. */
-export const NEWS_ID = 'nivel-7-bandeiras-dificeis';
-
 type Props = {
   onClose: () => void;
 };
 
-/** Aviso de atualização mostrado na tela inicial. */
+/** Aviso de atualização mostrado na tela inicial sempre que o jogo é aberto. */
 export default function NewsDialog({ onClose }: Props) {
   const okRef = useRef<HTMLButtonElement>(null);
   const lastLevel = LEVELS[LEVELS.length - 1];

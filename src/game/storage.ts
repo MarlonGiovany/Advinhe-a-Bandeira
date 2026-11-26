@@ -21,7 +21,6 @@ export const DEFAULT_PROGRESS: Progress = {
 
 const PROGRESS_KEY = 'nikolas-bandeiras:progresso:v1';
 const SOUND_KEY = 'nikolas-bandeiras:som:v1';
-const NEWS_KEY = 'nikolas-bandeiras:novidades-vistas';
 
 const KNOWN = new Set(COUNTRIES.map((c) => c.code));
 
@@ -75,22 +74,5 @@ export function saveSoundOn(on: boolean): void {
     localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
   } catch {
     // ignorado
-  }
-}
-
-/** Qual aviso de novidades a criança já viu (para mostrar cada aviso uma vez só). */
-export function loadSeenNews(): string | null {
-  try {
-    return localStorage.getItem(NEWS_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function saveSeenNews(id: string): void {
-  try {
-    localStorage.setItem(NEWS_KEY, id);
-  } catch {
-    // Sem armazenamento: o aviso só aparece de novo na próxima vez que abrir o jogo.
   }
 }
