@@ -35,6 +35,7 @@ export const LEVELS: readonly Level[] = [
   { id: 4, title: 'Aventureiro', emoji: '🚀' },
   { id: 5, title: 'Grande desafio', emoji: '🏅' },
   { id: 6, title: 'Bandeiras raras', emoji: '💎' },
+  { id: 7, title: 'Super difícil', emoji: '🔥' },
 ];
 
 export const MAX_LEVEL = LEVELS.length;
@@ -79,6 +80,9 @@ const RAW: RawCountry[] = [
   { code: 'eg', name: 'Egito', de: 'do', level: 3, capital: 'Cairo', pattern: 'h-tricolor-emblem', colors: ['red', 'white', 'black', 'yellow'], fact: 'No meio tem uma águia dourada. E no Egito ficam as pirâmides!' },
   { code: 'is', name: 'Islândia', de: 'da', level: 3, capital: 'Reykjavík', pattern: 'nordic-cross', colors: ['blue', 'white', 'red'], fact: 'Na Islândia tem vulcões e gêiseres que soltam jatos de água quente para o alto!' },
   { code: 'vn', name: 'Vietnã', de: 'do', level: 3, capital: 'Hanói', pattern: 'star-center', colors: ['red', 'yellow'], fact: 'Uma estrela amarela de cinco pontas no meio do vermelho! ⭐' },
+  // Bandeiras parecidas com outras: aqui o desafio é prestar atenção nos detalhes
+  { code: 'pl', name: 'Polônia', de: 'da', level: 3, capital: 'Varsóvia', pattern: 'h-bicolor', colors: ['white', 'red'], fact: 'Branco em cima e vermelho embaixo! É o contrário da bandeira de Mônaco.' },
+  { code: 'ro', name: 'Romênia', de: 'da', level: 3, capital: 'Bucareste', pattern: 'v-tricolor', colors: ['blue', 'yellow', 'red'], fact: 'Azul, amarelo e vermelho em pé! Ela é quase igualzinha à bandeira do Chade.' },
 
   // Nível 4
   { code: 'pe', name: 'Peru', de: 'do', level: 4, capital: 'Lima', pattern: 'v-tricolor', colors: ['red', 'white'], fact: 'No Peru fica Machu Picchu, uma cidade antiga lá no alto das montanhas!' },
@@ -91,6 +95,8 @@ const RAW: RawCountry[] = [
   { code: 'ie', name: 'Irlanda', de: 'da', level: 4, capital: 'Dublin', pattern: 'v-tricolor', colors: ['green', 'white', 'orange'], fact: 'Verde, branco e laranja! O trevo é um símbolo da Irlanda. ☘️' },
   { code: 'np', name: 'Nepal', de: 'do', level: 4, capital: 'Katmandu', pattern: 'pennants', colors: ['red', 'blue', 'white'], fact: 'É a única bandeira de país que não é retangular: são dois triângulos! 🏔️' },
   { code: 'bt', name: 'Butão', de: 'do', level: 4, capital: 'Thimphu', pattern: 'diagonal-emblem', colors: ['yellow', 'orange', 'white'], fact: 'Tem um dragão branco no meio! O Butão é a "Terra do Dragão do Trovão". 🐉' },
+  { code: 'at', name: 'Áustria', de: 'da', level: 4, capital: 'Viena', pattern: 'h-tricolor', colors: ['red', 'white'], fact: 'Vermelho, branco e vermelho! Na Áustria nasceu o famoso músico Mozart. 🎵' },
+  { code: 'hu', name: 'Hungria', de: 'da', level: 4, capital: 'Budapeste', pattern: 'h-tricolor', colors: ['red', 'white', 'green'], fact: 'Tem as mesmas cores da Itália, só que com as listras deitadas!' },
 
   // Nível 5
   { code: 'nl', name: 'Holanda', de: 'da', level: 5, capital: 'Amsterdã', pattern: 'h-tricolor', colors: ['red', 'white', 'blue'], fact: 'Na Holanda tem muitos moinhos de vento e tulipas! 🌷' },
@@ -103,6 +109,8 @@ const RAW: RawCountry[] = [
   { code: 'bo', name: 'Bolívia', de: 'da', level: 5, capital: 'Sucre', pattern: 'h-tricolor-emblem', colors: ['red', 'yellow', 'green'], fact: 'Vermelho, amarelo e verde! A Bolívia é vizinha do Brasil.' },
   { code: 'mn', name: 'Mongólia', de: 'da', level: 5, capital: 'Ulan Bator', pattern: 'v-tricolor-emblem', colors: ['red', 'blue', 'yellow'], fact: 'Muitas famílias da Mongólia moram em tendas redondas chamadas iurtas!' },
   { code: 'sc', name: 'Seychelles', de: 'de', level: 5, capital: 'Vitória', pattern: 'rays', colors: ['blue', 'yellow', 'red', 'white', 'green'], fact: 'Cinco faixas coloridas saem do cantinho, como raios de sol! 🌈' },
+  { code: 'ci', name: 'Costa do Marfim', de: 'da', level: 5, capital: 'Yamoussoukro', pattern: 'v-tricolor', colors: ['orange', 'white', 'green'], fact: 'Parece a bandeira da Irlanda ao contrário: laranja, branco e verde!' },
+  { code: 'ml', name: 'Mali', de: 'do', level: 5, capital: 'Bamako', pattern: 'v-tricolor', colors: ['green', 'yellow', 'red'], fact: 'Verde, amarelo e vermelho em pé! No Mali fica a cidade antiga de Tombuctu.' },
 
   // Nível 6 — bandeiras raras, de países pouco conhecidos
   { code: 'kz', name: 'Cazaquistão', de: 'do', level: 6, capital: 'Astana', pattern: 'sun-bird', colors: ['lightblue', 'yellow'], fact: 'Tem um sol dourado e uma águia voando no céu azul! 🦅' },
@@ -115,6 +123,20 @@ const RAW: RawCountry[] = [
   { code: 'bb', name: 'Barbados', de: 'de', level: 6, capital: 'Bridgetown', pattern: 'v-tricolor-emblem', colors: ['blue', 'yellow', 'black'], fact: 'No meio tem um tridente, o garfo de três pontas do deus do mar! 🔱' },
   { code: 'ug', name: 'Uganda', de: 'de', level: 6, capital: 'Kampala', pattern: 'h-stripes-disc', colors: ['black', 'yellow', 'red', 'white'], fact: 'No meio tem um grou-coroado, um pássaro com uma coroa de penas!' },
   { code: 'mv', name: 'Maldivas', de: 'das', level: 6, capital: 'Malé', pattern: 'crescent-box', colors: ['red', 'green', 'white'], fact: 'Uma lua branca dentro de um retângulo verde, com borda vermelha! 🌙' },
+  { code: 'td', name: 'Chade', de: 'do', level: 6, capital: 'N’Djamena', pattern: 'v-tricolor', colors: ['blue', 'yellow', 'red'], fact: 'É quase igual à bandeira da Romênia! O azul daqui é só um pouquinho mais escuro.' },
+  { code: 'mc', name: 'Mônaco', de: 'de', level: 6, capital: 'Mônaco', pattern: 'h-bicolor', colors: ['red', 'white'], fact: 'Vermelho em cima e branco embaixo! Mônaco é um dos menores países do mundo.' },
+
+  // Nível 7 — super difícil: bandeiras muito parecidas com outras
+  { code: 'gn', name: 'Guiné', de: 'da', level: 7, capital: 'Conacri', pattern: 'v-tricolor', colors: ['red', 'yellow', 'green'], fact: 'Vermelho, amarelo e verde em pé: é a bandeira do Mali ao contrário!' },
+  { code: 'sn', name: 'Senegal', de: 'do', level: 7, capital: 'Dacar', pattern: 'v-tricolor-star', colors: ['green', 'yellow', 'red'], fact: 'Parece a do Mali, mas tem uma estrela verde no meio! ⭐' },
+  { code: 'lu', name: 'Luxemburgo', de: 'do', level: 7, capital: 'Luxemburgo', pattern: 'h-tricolor', colors: ['red', 'white', 'lightblue'], fact: 'Parece a bandeira da Holanda, mas o azul é mais clarinho!' },
+  { code: 'si', name: 'Eslovênia', de: 'da', level: 7, capital: 'Liubliana', pattern: 'h-tricolor-emblem', colors: ['white', 'blue', 'red'], fact: 'No escudo tem o desenho do Triglav, a montanha mais alta do país! 🏔️' },
+  { code: 'sk', name: 'Eslováquia', de: 'da', level: 7, capital: 'Bratislava', pattern: 'h-tricolor-emblem', colors: ['white', 'blue', 'red'], fact: 'No escudo tem uma cruz dupla em cima de três montanhas!' },
+  { code: 'lt', name: 'Lituânia', de: 'da', level: 7, capital: 'Vilnius', pattern: 'h-tricolor', colors: ['yellow', 'green', 'red'], fact: 'Amarelo, verde e vermelho deitados! O verde lembra as florestas do país. 🌲' },
+  { code: 'ee', name: 'Estônia', de: 'da', level: 7, capital: 'Tallinn', pattern: 'h-tricolor', colors: ['blue', 'black', 'white'], fact: 'Azul, preto e branco: o céu, a terra e a neve!' },
+  { code: 'am', name: 'Armênia', de: 'da', level: 7, capital: 'Erevan', pattern: 'h-tricolor', colors: ['red', 'blue', 'orange'], fact: 'Vermelho, azul e laranja! O laranja representa o trabalho do povo armênio.' },
+  { code: 'bn', name: 'Brunei', de: 'de', level: 7, capital: 'Bandar Seri Begawan', pattern: 'diagonal-emblem', colors: ['yellow', 'white', 'black', 'red'], fact: 'No brasão tem duas mãos abertas e um guarda-sol real em cima!' },
+  { code: 'kg', name: 'Quirguistão', de: 'do', level: 7, capital: 'Bishkek', pattern: 'sun', colors: ['red', 'yellow'], fact: 'O sol amarelo tem 40 raios, e no meio tem o desenho do teto de uma iurta!' },
 ];
 
 export const COUNTRIES: readonly Country[] = RAW.map((c) => ({ ...c, flag: flagUrl(c.code) }));
