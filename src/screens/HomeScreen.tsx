@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import Background from '../components/Background';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
+import NewsDialog, { NEWS_ID } from '../components/NewsDialog';
 import ResetDialog from '../components/ResetDialog';
 import SoundButton from '../components/SoundButton';
 import WavyText from '../components/WavyText';
 import { COUNTRIES, LEVELS } from '../data/countries';
-import type { Progress } from '../game/storage';
+import { loadSeenNews, saveSeenNews, type Progress } from '../game/storage';
 
 type Props = {
   progress: Progress;
@@ -32,6 +33,8 @@ function useIsFullscreen(): boolean {
 export default function HomeScreen({ progress, soundOn, onToggleSound, onPlay, onAlbum, onReset }: Props) {
   const isFullscreen = useIsFullscreen();
   const [confirming, setConfirming] = useState(false);
+  // Aviso de atualização: aparece uma vez para cada novidade nova.
+  const [showNews, setShowNews] = useState(() => loadSeenNews() !== NEWS_ID);
   const found = COUNTRIES.filter((c) => progress.discovered[c.code]).length;
   const level = LEVELS[progress.level - 1];
   const hasProgress = progress.stars > 0 || progress.level > 1 || progress.master || found > 0;
@@ -100,6 +103,15 @@ export default function HomeScreen({ progress, soundOn, onToggleSound, onPlay, o
           )}
         </div>
       </main>
+
+      {showNews && !confirming && (
+        <NewsDialog
+          onClose={() => {
+            saveSeenNews(NEWS_ID);
+            setShowNews(false);
+          }}
+        />
+      )}
 
       {confirming && (
         <ResetDialog
