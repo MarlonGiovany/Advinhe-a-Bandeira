@@ -1,10 +1,15 @@
 # 🌎🚩 Adivinhe a Bandeira do Nicolas!
 
 Jogo educativo de bandeiras para crianças, feito para ser usado principalmente em **tablet**, direto no navegador.
-Uma bandeira grande aparece na tela, a criança toca em uma de **três alternativas** e:
+Feito com carinho para o Nicolas aprender, brincando, as bandeiras e as capitais do mundo.
 
-- **Acertou:** "Parabéns Nicolas!!!! 🥳🎉🏆 Você acertou!" com confetes, estrelas e o mascote pulando.
-- **Errou:** "Quaseeem! 😁 Tente novamente, outro país!" — sem perder pontos; a opção errada fica apagada e ele tenta de novo.
+Cada rodada tem duas etapas, sempre com **três alternativas**:
+
+1. **Que país é esse? 🤔** Uma bandeira grande aparece na tela e ele escolhe o país.
+2. **Qual é a capital? 🏛️** A bandeira continua na tela e agora ele escolhe a capital desse país.
+
+- **Acertou as duas:** "Parabéns Nicolas!!!! 🥳🎉🏆 Você acertou a bandeira e a capital!" com confetes, estrelas, o mascote pulando, a capital e uma curiosidade sobre o país.
+- **Errou:** "Quaseeem! 😁 Tente novamente, outro país!" (ou "outra capital!"), sem perder pontos; a opção errada fica apagada e ele tenta de novo.
 
 ## Como funciona
 
