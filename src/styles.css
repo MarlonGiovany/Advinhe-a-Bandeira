@@ -844,6 +844,103 @@ img {
   animation: fadeIn 0.25s ease backwards;
 }
 
+/* Link discreto "Recomeçar do zero" na tela inicial */
+.restart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6b7590;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 2.3vmin, 1.1rem);
+}
+
+.restart-link .icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+.restart-link:active {
+  transform: translateY(1px);
+}
+
+/* Janela "Começar do zero?" */
+.reset-card {
+  width: min(600px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vmin, 16px);
+  padding: clamp(22px, 4vmin, 34px) clamp(16px, 3.6vmin, 32px) clamp(22px, 4vmin, 32px);
+  border: 6px solid var(--pink);
+  border-radius: clamp(26px, 4.5vmin, 42px);
+  background: #fff;
+  text-align: center;
+  box-shadow:
+    0 12px 0 rgba(31, 42, 68, 0.18),
+    0 30px 60px rgba(0, 0, 0, 0.3);
+  animation: cardIn 0.45s var(--bounce) backwards;
+}
+
+.reset-emoji {
+  font-size: clamp(2.6rem, 8vmin, 4rem);
+  line-height: 1;
+}
+
+.reset-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.6rem, 5vmin, 2.5rem);
+  line-height: 1.1;
+}
+
+.reset-desc {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--navy-soft);
+  font-size: clamp(1rem, 2.7vmin, 1.3rem);
+  line-height: 1.35;
+}
+
+.reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2vmin, 16px);
+  width: 100%;
+  margin-top: 6px;
+}
+
+.reset-actions .btn3d {
+  flex: 1 1 220px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: clamp(56px, 9vmin, 78px);
+  padding: 0 18px;
+  font-size: clamp(1.1rem, 3.2vmin, 1.6rem);
+}
+
+/* "Não" é o botão grande e verde: o caminho seguro chama mais atenção. */
+.btn-keep {
+  --c: var(--green);
+  --d: var(--green-d);
+}
+
+.btn-erase {
+  --c: var(--pink);
+  --d: var(--pink-d);
+}
+
 /* Aviso de novidades na tela inicial */
 .news-card {
   position: relative;
